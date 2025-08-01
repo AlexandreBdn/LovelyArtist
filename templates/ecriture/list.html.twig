@@ -1,0 +1,117 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/ecriture.css') }}">
+{% endblock %}
+
+{% block body %}
+<body class="ecriture-page">
+
+    <h2 class="ecriture-title">Top 3 du mois</h2>
+
+    {% if top3Ecritures is not empty %}
+        <div class="ecriture-list">
+            {% for ecriture in top3Ecritures %}
+                <div class="ecriture-card">
+                    <div class="ecriture-card-image">
+                        {% if ecriture.imagePath %}
+                            <img src="{{ asset(ecriture.imagePath) }}" alt="{{ ecriture.titre }}">
+                        {% else %}
+                            <img src="{{ asset('images/livres.jpg') }}" alt="Image par défaut">
+                        {% endif %}
+                    </div>
+                    <div class="ecriture-card-content">
+                        <h2>{{ ecriture.titre }}</h2>
+                        <p>{{ ecriture.texte|slice(0, 60) ~ '...' }}</p>
+                        <p class="ecriture-user">Par {{ ecriture.user.username }}</p>
+                    </div>
+                    <div class="ecriture-card-footer">
+                        <a href="#">Contact</a>
+                        <a href="#" class="btn-lire"
+                           data-titre="{{ ecriture.titre }}"
+                           data-texte="{{ ecriture.texte|nl2br|raw }}"
+                           data-image="{{ ecriture.imagePath ? asset(ecriture.imagePath) : asset('images/livres.jpg') }}"
+                           data-user="{{ ecriture.user.username }}">
+                            Lire la suite
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>Aucune écriture disponible.</p>
+    {% endif %}
+
+
+    <h2 class="ecriture-title">Liste des ecritures</h2>
+    {% if ecritures is not empty %}
+        <div class="ecriture-list">
+            {% for ecriture in ecritures %}
+                <div class="ecriture-card">
+                    <div class="ecriture-card-image">
+                        {% if ecriture.imagePath %}
+                            <img src="{{ asset(ecriture.imagePath) }}" alt="{{ ecriture.titre }}">
+                        {% else %}
+                            <img src="{{ asset('images/livres.jpg') }}" alt="Image par défaut">
+                        {% endif %}
+                    </div>
+                    <div class="ecriture-card-content">
+                        <h2>{{ ecriture.titre }}</h2>
+                        <p>{{ ecriture.texte|slice(0, 60) ~ '...' }}</p>
+                        <p class="ecriture-user">Par {{ ecriture.user.username }}</p>
+                    </div>
+                    <div class="ecriture-card-footer">
+                        <a href="#">Contact</a>
+                        <a href="#" class="btn-lire"
+                           data-titre="{{ ecriture.titre }}"
+                           data-texte="{{ ecriture.texte|nl2br|raw }}"
+                           data-image="{{ ecriture.imagePath ? asset(ecriture.imagePath) : asset('images/livres.jpg') }}"
+                           data-user="{{ ecriture.user.username }}">
+                            Lire la suite
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>Aucune écriture disponible.</p>
+    {% endif %}
+
+ <div class="center-btn">
+        <a href="{{ path('ecriture_new') }}" class="ecriture-create-btn">Créer une écriture</a>
+    </div>
+
+    <!-- Modale -->
+    <div id="ecritureModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitre"></h2>
+            <img id="modalImage" src="" alt="">
+            <p id="modalTexte"></p>
+            <p id="modalUser"></p>
+        </div>
+    </div>
+{% if totalPages > 1 %}
+    <div class="pagination">
+        {% if page > 1 %}
+            <a href="{{ path('ecriture_list', {'page': page - 1}) }}">Précédent</a>
+        {% endif %}
+
+        {% for p in 1..totalPages %}
+            {% if p == page %}
+                <span class="current">{{ p }}</span>
+            {% else %}
+                <a href="{{ path('ecriture_list', {'page': p}) }}">{{ p }}</a>
+            {% endif %}
+        {% endfor %}
+
+        {% if page < totalPages %}
+            <a href="{{ path('ecriture_list', {'page': page + 1}) }}">Suivant</a>
+        {% endif %}
+    </div>
+{% endif %}
+
+</body>
+
+{% endblock %}

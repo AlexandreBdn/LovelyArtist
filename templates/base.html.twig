@@ -2,16 +2,62 @@
 <html>
     <head>
         <meta charset="UTF-8">
+        <meta name="csrf-token" content="{{ csrf_token('logout') }}">
         <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️
+        </text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
         {% block stylesheets %}
+            {{ encore_entry_link_tags('app') }}
         {% endblock %}
 
         {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
+            {{ encore_entry_script_tags('app') }}   
         {% endblock %}
     </head>
     <body>
+      <header class="site-header">
+    <nav class="nav-container">
+        <a href="{{ path('app_home') }}" class="logo">LovelyArtist</a>
+        <div class="nav-left">
+            <ul class="nav-links">
+                <li><a href="{{ path('app_home') }}">Accueil</a></li>
+                <li><a href="{{ path('app_galerie') }}">Galerie</a></li>
+                <li><a href="{{ path('ecriture_list') }}">Ecriture</a></li>
+                <li><a href="{{ path('contact') }}">Contact</a></li>
+            </ul>
+        </div>
+        <div class="header-auth">
+    {% if app.user %}
+        <div class="user-menu">
+            <div class="user-circle dropdown-toggle">
+                {{ app.user.username|slice(0,1)|upper }}
+                <span class="arrow-down">&#9662;</span>
+            </div>
+            
+            <div class="dropdown-menu">
+                <a href="{{ path('user_profil') }}">Profil</a>
+                <form method="POST" action="{{ path('app_logout') }}">
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
+                    <button type="submit" class="logout-btn">Déconnexion</button>
+                </form>
+            </div>
+        </div>
+    {% else %}
+        <button class="btn_header login-btn">Connexion</button>
+        <button class="btn_header register-btn">Inscription</button>
+    {% endif %}
+</div>
+
+    </nav>
+</header>
+
+    <main>
         {% block body %}{% endblock %}
-    </body>
+    </main>
+<footer>
+    <p>&copy; {{ "now"|date("Y") }} LovelyArtist. Tous droits réservés.</p>
+</footer>   
+</form>
+</body>
+
 </html>

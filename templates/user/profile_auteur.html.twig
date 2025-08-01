@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <section class="author-section">
+        <h1>Profil Auteur</h1>
+
+        <h2>Portfolio (Extraits de texte)</h2>
+<div class="author">
+    {% for extrait in portfolio %}
+        <div class="author-text card-profil">
+            <strong>{{ extrait.title }}</strong>
+            <p>{{ extrait.excerpt }}</p>
+        </div>
+    {% else %}
+        <p>Aucun extrait pour le moment.</p>
+    {% endfor %}
+</div>
+            <button class="btn">Modifier</button>
+ <div class="projects">
+        <div class="create-project">
+            <h2>Créer un projet</h2>
+            <form id="create-project-form">
+                <label>Nom :</label>
+                <input type="text" name="name">
+                <label>Description :</label>
+                <textarea name="description"></textarea>
+                <label>Style :</label>
+                <input type="text" name="style">
+       <div class="bloc-creer-projet btn-ecriture center-btn">
+    <a href="{{ path('ecriture_new') }}" class="btn-creer-ecriture">
+        Créer une écriture
+    </a>
+    </div>
+            </form>
+        </div>
+
+        <div class="my-projects">
+            <h2>Mes projets</h2>
+            {% for project in projects %}
+                <div class="project-card">
+                    <p><strong>Nom :</strong> {{ project.name }}</p>
+                    <p><strong>Avec :</strong> {{ project.with }}</p>
+                    <p><strong>Status :</strong> {{ project.status }}</p>
+                </div>
+            {% else %}
+                <p>Vous n’avez pas encore de projet.</p>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

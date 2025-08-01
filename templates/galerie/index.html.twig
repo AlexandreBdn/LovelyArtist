@@ -1,0 +1,89 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<br>
+<h2>Top 3 du jour</h2>
+<div class="galerie-top">
+{% for oeuvre in topOeuvres %}
+    <div class="oeuvre-card">
+        <a href="{{ asset(oeuvre.imagePath) }}" class="lightbox">
+    <img src="{{ asset(oeuvre.imagePath) }}" alt="{{ oeuvre.titre }}">
+</a>
+
+        <div class="oeuvre-card-content">
+            <h3>{{ oeuvre.titre }}</h3>
+            <p class="oeuvre-user">
+                Par {{ oeuvre.illustrateur.username }}
+            </p>
+        </div>
+        <div class="oeuvre-card-footer">
+            <a href="{{ path('app_home', {'id': oeuvre.illustrateur.id}) }}" class="contact-btn">
+                Contact
+            </a>
+            <span class="likes">
+                ❤️ {{ oeuvre.nbLikes|default(0) }}
+            </span>
+        </div>
+    </div>
+{% else %}
+    <p>Aucune oeuvre dans le Top 3.</p>
+{% endfor %}
+
+</div>
+
+<hr>
+<br>
+<h2>Galerie mise en avant</h2>
+<div class="galerie-mise-en-avant">
+    {% for oeuvre in oeuvresMisesEnAvant %}
+<div class="oeuvre-card">
+    <a href="{{ asset(oeuvre.imagePath) }}" class="lightbox">
+    <img src="{{ asset(oeuvre.imagePath) }}" alt="{{ oeuvre.titre }}">
+</a>
+
+
+    <div class="oeuvre-card-content">
+        <h3>{{ oeuvre.titre }}</h3>
+
+        <p class="oeuvre-user">
+            Par {{ oeuvre.illustrateur.username }}
+        </p>
+
+        <div class="oeuvre-card-footer">
+            <a href="{{ path('app_home', {'id': oeuvre.illustrateur.id}) }}" class="contact-btn">
+                Contact
+            </a>
+            <span class="likes">
+                <div class="react-like" data-id="{{ oeuvre.id }}" data-likes="{{ oeuvre.nbLikes|default(0) }}" data-liked="{{ oeuvre.isLikedByUser(app.user) ? '1' : '0' }}"></div>
+            </span>
+        </div>
+    </div>
+</div>
+    {% else %}
+        <p>Aucune œuvre mise en avant.</p>
+    {% endfor %}
+</div>
+
+{% if totalPages > 1 %}
+    <div class="pagination">
+        {% if page > 1 %}
+            <a href="{{ path('app_galerie', {'page': page - 1}) }}">Précédent</a>
+        {% endif %}
+
+        {% for p in 1..totalPages %}
+            {% if p == page %}
+                <span class="current">{{ p }}</span>
+            {% else %}
+                <a href="{{ path('app_galerie', {'page': p}) }}">{{ p }}</a>
+            {% endif %}
+        {% endfor %}
+
+        {% if page < totalPages %}
+            <a href="{{ path('app_galerie', {'page': page + 1}) }}">Suivant</a>
+        {% endif %}
+    </div>
+{% endif %}
+
+
+
+{% endblock %}

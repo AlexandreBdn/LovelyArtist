@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<section class="home-hero">
+    <h1>Bienvenue sur <span class="highlight">LovelyArtiste</span></h1>
+    <p>Un lieu magique où illustrateurs et auteurs conjuguent leurs talents.</p>
+    <a href="{{ path('user_register_form') }}" class="home-btn">Rejoignez-nous</a>
+</section>
+
+<section class="home-presentation">
+    <h2>✨ Qu'est-ce que LovelyArtiste ?</h2>
+    <p>Une plateforme dédiée à la création collaborative, où l'imaginaire prend vie à travers des projets artistiques uniques.</p>
+</section>
+
+<section class="home-projects">
+    <h2>📝 Projets récents</h2>
+    <div id="projets-container" class="home-projects-list">
+        <!-- Projets JS dynamiques -->
+    </div>
+</section>
+
+<section class="home-advantages">
+    <h2>🌟 Pourquoi nous rejoindre ?</h2>
+    <ul>
+        <li>🤝 Collaborations créatives</li>
+        <li>🎨 Défis artistiques</li>
+        <li>🔥 Défis d’écriture</li>
+    </ul>
+</section>
+
+<section class="home-cta">
+    <h2>🌱 Prêt à créer ?</h2>
+    <a href="{{ path('user_register_form') }}" class="home-btn">Commencer maintenant</a>
+</section>
+{% endblock %}

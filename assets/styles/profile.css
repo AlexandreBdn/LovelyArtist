@@ -1,0 +1,141 @@
+body {
+  background-color: #0e0e11;
+  color: #f0f0f0;
+}
+
+
+.profile-section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 40px;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.portfolio-item img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.projects {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+}
+
+.create-project,
+.my-projects {
+    width: 48%;
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.create-project form input,
+.create-project form textarea {
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 10px;
+}
+
+.project-card {
+    background: #fff;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.btn_profile {
+    display: block;
+    margin: 0 auto;
+    background: #bb2a2a;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn_profile:hover {
+    background-color: #a02222;
+}
+
+
+.author-section {
+    max-width: 1000px;
+    margin: auto;
+    padding: 30px;
+}
+
+.author-section .portfolio img {
+    width: 200px;
+    margin: 10px;
+}
+
+.author-section .projects {
+    margin-top: 30px;
+}
+
+.author-section .project-card {
+    background: #f7f7f7;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+.author {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.author-text {
+    background-color: #e0e0e0;
+    border: 2px solid #aaa;
+    border-radius: 8px;
+    width: 200px;
+    height: 300px;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}
+
+.author-text strong {
+    font-size: 18px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.author-text p {
+    font-size: 14px;
+    color: #333;
+}
+
+.card-profil {
+  background-color: #202338;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+  color: white;
+  transition: transform 0.3s;
+}
+
+.card-profil:hover {
+  transform: scale(1.02);
+}
+
+

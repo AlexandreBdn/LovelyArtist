@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block body %}
+<section class="register-section">
+    <h1>Créer un compte</h1>
+
+    <form id="register-form" class="register-form">
+        <label for="username">Nom d'utilisateur</label>
+        <input type="text" id="username" name="username" required>
+
+        <label for="email">Adresse email</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="password">Mot de passe</label>
+        <input type="password" id="password" name="password" required>
+
+        <label for="role">Je suis :</label>
+            <select id="role" name="role" required>
+            <option value="">-- Choisissez un rôle --</option>
+            <option value="auteur">✍️ Auteur</option>
+            <option value="illustrateur">🎨 Illustrateur</option>
+</select>
+
+        <button type="submit" class="btn">S'inscrire</button>
+        <div id="error-message" style="color: red; margin-top: 10px;"></div>
+        <p id="message"></p>
+    </form>
+</section>
+{% endblock %}
